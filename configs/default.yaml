@@ -1,0 +1,106 @@
+# Cryo-EM Map-Model Alignment Pipeline Default Configuration (V3)
+# V3 core changes: CA-only labeling, three KDTree groups, Domain/Interface/Q-score labels
+
+# Data retrieval configuration
+retrieval:
+  emdb_api_base: "https://www.ebi.ac.uk/emdb/api"
+  emdb_ftp_base: "https://ftp.ebi.ac.uk/pub/databases/emdb/structures"
+  rcsb_api_base: "https://data.rcsb.org/rest/v1/core"
+  rcsb_download_base: "https://files.rcsb.org/download"
+
+# Biological assembly configuration
+bio_assembly:
+  enabled: true
+  assembly_id: "1"
+  max_chains: 200
+
+# Resampling configuration
+resample:
+  target_voxel_sizes: [1.0]
+  interpolation_order: 1
+
+# Normalization configuration (percentile only)
+normalization:
+  percentile: 98
+
+# Alignment and QC configuration
+alignment_qc:
+  default_resolution: 2.0
+
+# Q-score configuration (https://github.com/jamaliki/qscore)
+qscore:
+  ref_gaussian_width: 0.6
+  num_points: 8
+
+# Domain segmentation configuration (Merizo)
+domain_segmentation:
+  enabled: true
+  merizo_path: "tools/merizo"
+  device: "cpu"
+
+# Correspondence labeling configuration (CA-only paradigm)
+correspondence:
+  interface:
+    distance_threshold: 5.0
+
+# Enhancement labeling configuration
+enhancement:
+  sim_resolution: 2.0
+
+# Data quality tier configuration (Gold/Silver/Bronze/Reject)
+# Used by pipeline/classifier.py for tier classification
+tiers:
+  gold:
+    bands:
+      - min_resolution: 1.0
+        max_resolution: 2.5
+        mean_cc_mask: 0.75
+        median_qscore: 0.65
+
+  silver:
+    bands:
+      - min_resolution: 1.0
+        max_resolution: 2.5
+        mean_cc_mask: 0.65
+        median_qscore: 0.50
+
+      - min_resolution: 2.5
+        max_resolution: 3.5
+        mean_cc_mask: 0.70
+        median_qscore: 0.50
+
+  bronze:
+    bands:
+      - min_resolution: 1.0
+        max_resolution: 2.5
+        mean_cc_mask: 0.55
+        median_qscore: 0.35
+
+      - min_resolution: 2.5
+        max_resolution: 3.5
+        mean_cc_mask: 0.60
+        median_qscore: 0.35
+
+      - min_resolution: 3.5
+        max_resolution: 4.5
+        mean_cc_mask: 0.60
+        median_qscore: 0.35
+
+      - min_resolution: 4.5
+        max_resolution: 5.0
+        mean_cc_mask: 0.50
+        median_qscore: 0.25
+
+      - min_resolution: 5.0
+        max_resolution: 6.0
+        mean_cc_mask: 0.45
+        median_qscore: 0.18
+
+  reject:
+    max_resolution: 6.0
+    min_cc_mask: 0.40
+    min_qscore: 0.15
+
+# Path configuration
+paths:
+  output_dir: "data/output"

@@ -1,0 +1,26 @@
+# output files
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# log
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# system
+.DS_Store
+Thumbs.db
+
+# tool
+tools/
+
+# docx
+*.docx
